@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LC Rádio — A trilha sonora perfeita do seu dia</title>
+<meta name="description" content="LC Rádio 24h no ar: programação eclética, sucessos de todos os estilos e participação ao vivo dos ouvintes. Ouça agora, de graça, no celular ou no computador.">
+<meta name="theme-color" content="#0B0F19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LC Rádio — A trilha sonora perfeita do seu dia">
+<meta property="og:description" content="Programação eclética 24h, pedidos e alôs dos ouvintes. Ouça agora ao vivo.">
+<meta property="og:url" content="https://radio.wexon.com.br/s/lcradio">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2300D2FF' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0B0F19;
+  --bg-soft:#0F1524;
+  --card:#121A2B;
+  --card-2:#162034;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --text:#EAF0FA;
+  --dim:#8B9AB3;
+  --cyan:#00D2FF;
+  --cyan-dark:#009FC2;
+  --gold:#F59E0B;
+  --gold-dark:#D97706;
+  --green:#22C55E;
+  --red:#EF4444;
+  --radius:18px;
+  --shadow:0 18px 50px -22px rgba(0,0,0,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  line-height:1.55;
+  overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 45% at 12% -8%, rgba(0,210,255,.16), transparent 62%),
+    radial-gradient(60% 40% at 92% 4%, rgba(245,158,11,.11), transparent 60%),
+    radial-gradient(80% 50% at 50% 108%, rgba(0,210,255,.07), transparent 65%);
+}
+.wrap{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+
+/* ---------- HERO ---------- */
+.hero{padding:34px 0 8px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:20px}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(0,210,255,.18),rgba(245,158,11,.14));
+  border:1px solid var(--line-strong);
+  box-shadow:0 0 0 1px rgba(0,210,255,.08) inset;
+}
+.brand-name{font-weight:800;font-size:1rem;letter-spacing:.14em;text-transform:uppercase}
+.brand-name span{color:var(--gold)}
+
+.live-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 15px 8px 12px;border-radius:999px;
+  background:rgba(0,210,255,.07);
+  border:1px solid rgba(0,210,255,.3);
+  color:#BDEFFF;font-size:.71rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  backdrop-filter:blur(6px);
+}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:0 0 auto}
+.dot::after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid var(--cyan);animation:pulse 1.8s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}80%,100%{transform:scale(1.75);opacity:0}}
+
+.hero h1{
+  font-size:clamp(2.05rem,8.2vw,3.6rem);
+  font-weight:800;margin:18px auto 14px;max-width:19ch;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--cyan),#7EE7FF 45%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{
+  color:var(--dim);font-size:clamp(.95rem,3.9vw,1.12rem);
+  max-width:34ch;margin:0 auto 26px;
+}
+
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:22px;margin:0 auto 20px;opacity:.85}
+.eq i{width:3px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),rgba(0,210,255,.25));animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(1){height:35%;animation-delay:0s}
+.eq i:nth-child(2){height:75%;animation-delay:.15s}
+.eq i:nth-child(3){height:100%;animation-delay:.3s}
+.eq i:nth-child(4){height:55%;animation-delay:.45s}
+.eq i:nth-child(5){height:85%;animation-delay:.6s}
+.eq i:nth-child(6){height:40%;animation-delay:.75s}
+.eq i:nth-child(7){height:65%;animation-delay:.9s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+.cta-group{display:flex;flex-direction:column;gap:11px;max-width:420px;margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:17px 22px;border-radius:14px;border:1px solid transparent;
+  font-size:1rem;font-weight:800;letter-spacing:.01em;cursor:pointer;
+  transition:transform .14s ease,box-shadow .2s ease,filter .2s ease;
+  font-family:inherit;
+}
+.btn:active{transform:scale(.978)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),#00A6D6);
+  color:#04121A;
+  box-shadow:0 14px 34px -12px rgba(0,210,255,.6);
+}
+.btn-primary:hover{filter:brightness(1.06);box-shadow:0 16px 40px -10px rgba(0,210,255,.75)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);
+  border-color:var(--line-strong);
+  color:var(--text);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.075)}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#1A1206;
+  box-shadow:0 14px 34px -14px rgba(245,158,11,.6);
+}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-sm{width:auto;padding:10px 16px;font-size:.82rem;border-radius:11px;font-weight:700}
+.hint{font-size:.75rem;color:var(--dim);margin-top:12px}
+
+/* ---------- SECTION ---------- */
+section{padding:52px 0}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-kicker{
+  display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.sec-head h2{font-size:clamp(1.45rem,5.4vw,2.1rem);font-weight:800}
+.sec-head p{color:var(--dim);font-size:.92rem;margin-top:8px;max-width:44ch;margin-left:auto;margin-right:auto}
+
+/* ---------- CARDS ---------- */
+.cards{display:grid;gap:13px}
+.card{
+  background:linear-gradient(160deg,var(--card),var(--bg-soft));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s ease,transform .2s ease;
+}
+.card:hover{border-color:rgba(0,210,255,.3);transform:translateY(-2px)}
+.card::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,210,255,.5),transparent);
+  opacity:.6;
+}
+.card-ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:13px;
+  background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.22);
+}
+.card-ico svg{width:21px;height:21px;stroke:var(--cyan);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.02rem;font-weight:800;margin-bottom:6px}
+.card p{font-size:.86rem;color:var(--dim);line-height:1.5}
+
+/* ---------- FORM ---------- */
+.panel{
+  background:linear-gradient(170deg,var(--card-2),var(--bg-soft));
+  border:1px solid var(--line-strong);
+  border-radius:22px;
+  padding:22px 18px;
+  box-shadow:var(--shadow);
+}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field label .req{color:var(--gold)}
+.field label .opt{color:#5B6A83;font-weight:600;text-transform:none;letter-spacing:0}
+input,textarea{
+  width:100%;padding:14px 15px;border-radius:12px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line-strong);
+  color:var(--text);font-size:1rem;font-family:inherit;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+input::placeholder,textarea::placeholder{color:#5B6A83}
+input:focus,textarea:focus{
+  outline:none;border-color:var(--cyan);
+  background:rgba(0,210,255,.05);
+  box-shadow:0 0 0 3px rgba(0,210,255,.14);
+}
+textarea{resize:vertical;min-height:82px;line-height:1.5}
+.err{display:none;color:var(--red);font-size:.78rem;margin-top:6px;font-weight:600}
+.err.on{display:block}
+.form-note{font-size:.73rem;color:#5B6A83;text-align:center;margin-top:12px;line-height:1.45}
+
+/* ---------- SUCCESS ---------- */
+.success{display:none;text-align:center;padding:10px 4px}
+.success.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.success .check{
+  width:62px;height:62px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:rgba(34,197,94,.12);border:1.5px solid rgba(34,197,94,.45);
+}
+.success .check svg{width:29px;height:29px;stroke:var(--green);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.success h3{font-size:1.22rem;font-weight:800;margin-bottom:7px}
+.success p{color:var(--dim);font-size:.9rem;margin-bottom:18px}
+
+/* ---------- MURAL ---------- */
+.mural{display:flex;flex-direction:column;gap:9px}
+.mural-item{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.032);
+  border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;
+  animation:fade .4s ease both;
+}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.avatar{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:800;font-size:.95rem;color:#04121A;
+  background:linear-gradient(140deg,var(--cyan),#5FD8F5);
+}
+.mural-item:nth-child(even) .avatar{background:linear-gradient(140deg,var(--gold),#F7BE55)}
+.mural-txt{min-width:0;flex:1}
+.mural-song{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mural-who{font-size:.75rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mural-empty{text-align:center;color:var(--dim);font-size:.86rem;padding:26px 10px;border:1px dashed var(--line-strong);border-radius:14px}
+
+/* ---------- ADMIN ---------- */
+.admin-link{
+  display:block;text-align:center;margin:30px auto 0;width:fit-content;
+  font-size:.72rem;color:#4E5C73;letter-spacing:.05em;
+  border-bottom:1px dashed #2A3547;padding-bottom:2px;
+}
+.gate{max-width:380px;margin:0 auto;text-align:center}
+.gate .lock{font-size:2rem;margin-bottom:10px}
+.gate h2{font-size:1.15rem;margin-bottom:6px}
+.gate p{font-size:.83rem;color:var(--dim);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center}
+.stat .n{font-size:1.32rem;font-weight:800;line-height:1.1}
+.stat .l{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.admin-list{display:flex;flex-direction:column;gap:9px}
+.pedido{
+  background:rgba(255,255,255,.032);border:1px solid var(--line);
+  border-radius:14px;padding:13px 14px;
+}
+.pedido.done{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.045)}
+.pedido-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pedido-name{font-weight:800;font-size:.92rem}
+.pedido-meta{font-size:.72rem;color:var(--dim);margin-top:2px}
+.pedido-song{font-size:.86rem;color:#C7D5EA;margin-top:8px;font-weight:600}
+.pedido-recado{font-size:.8rem;color:var(--dim);margin-top:6px;font-style:italic;border-left:2px solid rgba(0,210,255,.35);padding-left:9px}
+.badge{
+  font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;white-space:nowrap;flex:0 0 auto;
+}
+.b-new{background:rgba(245,158,11,.14);color:#FBBF24}
+.b-done{background:rgba(34,197,94,.14);color:#4ADE80}
+.pedido-actions{display:flex;gap:7px;margin-top:11px}
+.mini{
+  font-family:inherit;font-size:.72rem;font-weight:700;padding:7px 11px;border-radius:9px;
+  cursor:pointer;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text);
+  transition:.16s;
+}
+.mini:hover{background:rgba(255,255,255,.1)}
+.mini.ok{border-color:rgba(34,197,94,.4);color:#4ADE80;background:rgba(34,197,94,.08)}
+.mini.del{border-color:rgba(239,68,68,.35);color:#F87171;background:transparent}
+.mini.del:hover{background:rgba(239,68,68,.1)}
+.admin-empty{text-align:center;color:var(--dim);font-size:.86rem;padding:30px 10px}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--line);margin-top:26px;padding:30px 0 34px;text-align:center;
+}
+.foot-links{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto 22px}
+.foot-copy{font-size:.73rem;color:#4E5C73;line-height:1.6}
+.foot-copy strong{color:var(--dim);font-weight:700}
+
+/* ---------- STICKY MOBILE BAR ---------- */
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,15,25,.82);
+  border-top:1px solid var(--line-strong);
+  backdrop-filter:blur(14px);
+  display:flex;gap:9px;align-items:center;
+  transform:translateY(130%);transition:transform .3s ease;
+}
+.sticky.show{transform:none}
+.sticky .btn{flex:1;padding:14px 16px;font-size:.9rem}
+.sticky .btn-ghost{flex:0 0 auto;width:auto;padding:14px 16px}
+body{padding-bottom:78px}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);
+  background:var(--card-2);border:1px solid var(--line-strong);
+  color:var(--text);font-size:.85rem;font-weight:600;
+  padding:12px 20px;border-radius:12px;z-index:60;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s ease;
+  max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:rgba(34,197,94,.45)}
+.toast.bad{border-color:rgba(239,68,68,.45)}
+
+/* ---------- DESKTOP ---------- */
+@media(min-width:720px){
+  .wrap{padding:0 26px}
+  .hero h1{max-width:24ch}
+  .hero{padding:58px 0 10px}
+  .cta-group{flex-direction:row;max-width:560px}
+  .cta-group .btn{width:auto;flex:1}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .panel{padding:30px 28px}
+  .mural-item{padding:14px 18px}
+  .sticky{display:none}
+  body{padding-bottom:0}
+  .stats{grid-template-columns:repeat(3,1fr);gap:12px}
+  .pedido{padding:15px 18px}
+  .foot-links{flex-direction:row;max-width:none;justify-content:center}
+  .foot-links .btn{width:auto;padding:13px 22px}
+  section{padding:68px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="2.4" fill="#F59E0B" stroke="none"></circle>
+          <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"></path>
+        </svg>
+      </div>
+      <div class="brand-name">LC <span>RÁDIO</span></div>
+    </div>
+
+    <div class="live-badge"><span class="dot"></span> No ar 24h — Programação eclética</div>
+
+    <h1>LC Rádio — <em>a trilha sonora perfeita</em> do seu dia</h1>
+    <p class="sub">Músicas selecionadas, sucessos de todos os estilos e participação ao vivo dos ouvintes.</p>
+
+    <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="cta-group">
+      <a class="btn btn-primary" id="playBtn" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
+        Ouvir agora ao vivo
+      </a>
+      <button class="btn btn-ghost" id="shareBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+        Compartilhar rádio
+      </button>
+    </div>
+    <p class="hint">Grátis, sem cadastro e sem instalar nada.</p>
+  </header>
+
+  <!-- ================= DESTAQUES ================= -->
+  <section id="destaques">
+    <div class="sec-head">
+      <span class="sec-kicker">Por que ouvir</span>
+      <h2>Feita para tocar o seu dia inteiro</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3>Programação eclética</h3>
+        <p>Sertanejo, flashback, pop, modão e muito mais. Um acervo que não repete o dia todo.</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+        </div>
+        <h3>Peça sua música</h3>
+        <p>Interação direta com a programação: escolha a música, mande seu alô e ouça no ar.</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8"/><path d="M6 19h6"/></svg>
+        </div>
+        <h3>Ouça onde quiser</h3>
+        <p>Celular, computador ou navegador. Sem instalar aplicativo, sem pagar nada.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PEDIDO ================= -->
+  <section id="pedido">
+    <div class="sec-head">
+      <span class="sec-kicker">Participação ao vivo</span>
+      <h2>Peça sua música / mande seu alô</h2>
+      <p>Preencha e a produção recebe na hora. Seu pedido pode entrar na programação.</p>
+    </div>
+
+    <div class="panel">
+      <form id="pedidoForm" novalidate>
+        <div class="field">
+          <label for="nome">Seu nome <span class="req">*</span></label>
+          <input id="nome" name="nome" type="text" maxlength="60" placeholder="Como quer ser chamado no ar?" autocomplete="name" required>
+          <div class="err" id="errNome">Diga seu nome para a gente chamar você no ar.</div>
+        </div>
+
+        <div class="field">
+          <label for="cidade">Cidade / Bairro <span class="opt">(opcional)</span></label>
+          <input id="cidade" name="cidade" type="text" maxlength="60" placeholder="Ex.: São Paulo — Zona Sul" autocomplete="address-level2">
+        </div>
+
+        <div class="field">
+          <label for="musica">Música e artista <span class="req">*</span></label>
+          <input id="musica" name="musica" type="text" maxlength="120" placeholder="Ex.: Evidências — Chitãozinho e Xororó" required>
+          <div class="err" id="errMusica">Escreva a música (e o artista, se souber).</div>
+        </div>
+
+        <div class="field">
+          <label for="recado">Recado ou alô <span class="opt">(opcional)</span></label>
+          <textarea id="recado" name="recado" maxlength="300" placeholder="Um alô para alguém especial, um pedido de desculpa, uma dedicatória..."></textarea>
+        </div>
+
+        <button class="btn btn-gold" type="submit" id="submitBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Enviar meu pedido
+        </button>
+        <p class="form-note">Seus dados são usados apenas para a produção da rádio. Sem cadastro e sem cobrança.</p>
+      </form>
+
+      <div class="success" id="success">
+        <div class="check">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Pedido recebido!</h3>
+        <p>Fique ligado na LC Rádio — seu pedido já está com a produção.</p>
+        <a class="btn btn-primary" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
+          Abrir o player e ouvir
+        </a>
+        <button class="mini" type="button" id="againBtn" style="margin-top:14px">Enviar outro pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MURAL ================= -->
+  <section id="mural">
+    <div class="sec-head">
+      <span class="sec-kicker">Mural dos ouvintes</span>
+      <h2>Quem já pediu por aqui</h2>
+    </div>
+    <div class="mural" id="muralList">
+      <div class="mural-empty">Carregando os últimos pedidos...</div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section id="admin" style="display:none">
+    <div class="sec-head">
+      <span class="sec-kicker">Área restrita</span>
+      <h2>Painel da produção</h2>
+    </div>
+
+    <div class="panel gate" id="gate">
+      <div class="lock">🔒</div>
+      <h2>Acesso do locutor</h2>
+      <p>Digite a senha da produção para ver os pedidos.</p>
+      <input id="pwInput" type="password" placeholder="Senha da produção" autocomplete="current-password">
+      <div class="err" id="errPw">Senha incorreta. Tente novamente.</div>
+      <button class="btn btn-primary" type="button" id="loginBtn" style="margin-top:14px">Entrar</button>
+    </div>
+
+    <div id="adminPanel" style="display:none">
+      <div class="stats">
+        <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Pedidos</div></div>
+        <div class="stat"><div class="n" id="stNovo" style="color:var(--gold)">0</div><div class="l">Novos</div></div>
+        <div class="stat"><div class="n" id="stDone" style="color:var(--green)">0</div><div class="l">Atendidos</div></div>
+      </div>
+      <div class="admin-tools">
+        <button class="mini" type="button" id="reloadBtn">↻ Atualizar</button>
+        <button class="mini ok" type="button" id="csvBtn">⬇ Exportar CSV</button>
+        <button class="mini" type="button" id="logoutBtn">Sair</button>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </section>
+
+  <a class="admin-link" href="#admin" id="adminLink">Área da produção</a>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
+        Ouvir a LC Rádio
+      </a>
+      <a class="btn btn-ghost" id="waBtn" href="#pedido">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-5.9-5.2c-.4-.7-.6-1.4-.5-2 0-.5.4-1.1.8-1.4.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.1.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.2.3.4 0 .2 0 .8-.2 1.1z"/></svg>
+        Falar com a produção
+      </a>
+    </div>
+    <p class="foot-copy">
+      <strong>LC Rádio</strong> — música boa 24 horas por dia.<br>
+      © <span id="year">2026</span> LC Rádio. Todos os direitos reservados.
+    </p>
+  </footer>
+</div>
+
+<!-- sticky mobile CTA -->
+<div class="sticky" id="stickyBar">
+  <a class="btn btn-primary" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">▶ Ouvir ao vivo</a>
+  <a class="btn btn-ghost" href="#pedido">🎵 Pedir</a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ====== CONFIG ====== */
+  var PLAYER = "https://radio.wexon.com.br/s/lcradio";
+  var API    = "https://superagent-eb46c821.base44.app/functions/lcRadio";
+  var WHATSAPP = ""; // ex.: "5511999999999" — se preenchido, o botão abre o WhatsApp
+  var STORE_PW = "lcradio_pw";
+
+  /* ====== HELPERS ====== */
+  var $ = function(id){ return document.getElementById(id); };
+
+  function toast(msg, kind){
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast on" + (kind ? " " + kind : "");
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.className = "toast" + (kind ? " " + kind : ""); }, 3200);
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ====== SHARE ====== */
+  $("shareBtn").addEventListener("click", async function(){
+    var data = {
+      title: "LC Rádio — 24h no ar",
+      text: "Tô ouvindo a LC Rádio, música boa 24h. Ouve também:",
+      url: PLAYER
+    };
+    try{
+      if(navigator.share){ await navigator.share(data); return; }
+      await navigator.clipboard.writeText(PLAYER);
+      toast("Link copiado! Cole no seu story ou status.", "ok");
+    }catch(e){
+      if(e && e.name === "AbortError") return;
+      try{
+        await navigator.clipboard.writeText(PLAYER);
+        toast("Link copiado!", "ok");
+      }catch(_){
+        window.prompt("Copie o link da rádio:", PLAYER);
+      }
+    }
+  });
+
+  /* ====== WHATSAPP ====== */
+  var waBtn = $("waBtn");
+  if(WHATSAPP){
+    waBtn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Vim pelo site da LC Rádio.");
+    waBtn.target = "_blank";
+    waBtn.rel = "noopener";
+  }
+
+  /* ====== FORM ====== */
+  var form = $("pedidoForm"), success = $("success"), submitBtn = $("submitBtn");
+
+  function showErr(id, on){ $(id).className = "err" + (on ? " on" : ""); }
+
+  form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+
+    var nome = $("nome").value.trim();
+    var cidade = $("cidade").value.trim();
+    var musica = $("musica").value.trim();
+    var recado = $("recado").value.trim();
+
+    var bad = false;
+    if(nome.length < 2){ showErr("errNome", true); bad = true; } else showErr("errNome", false);
+    if(musica.length < 2){ showErr("errMusica", true); bad = true; } else showErr("errMusica", false);
+    if(bad){ if(!nome || nome.length < 2) $("nome").focus(); else $("musica").focus(); return; }
+
+    submitBtn.disabled = true;
+    var original = submitBtn.innerHTML;
+    submitBtn.innerHTML = "Enviando...";
+
+    try{
+      var r = await fetch(API + "?api=criar", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify({ nome: nome, cidade: cidade, musica: musica, recado: recado })
+      });
+      var d = await r.json();
+      if(!d || !d.success) throw new Error((d && d.error) || "erro");
+
+      form.style.display = "none";
+      success.classList.add("on");
+      form.reset();
+      loadMural();
+      toast("Pedido recebido! Fique ligado na LC Rádio.", "ok");
+    }catch(e){
+      toast("Não conseguimos enviar agora. Tente de novo em instantes.", "bad");
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = original;
+    }
+  });
+
+  $("againBtn").addEventListener("click", function(){
+    success.classList.remove("on");
+    form.style.display = "";
+    $("nome").focus();
+  });
+
+  /* ====== MURAL ====== */
+  async function loadMural(){
+    var box = $("muralList");
+    try{
+      var r = await fetch(API + "?api=recentes&t=" + Date.now(), { cache: "no-store" });
+      var d = await r.json();
+      var list = (d && d.pedidos) || [];
+      if(!list.length){
+        box.innerHTML = '<div class="mural-empty">Seja o primeiro a pedir uma música hoje 🎵</div>';
+        return;
+      }
+      box.innerHTML = list.map(function(p){
+        var ini = (p.nome || "?").trim().charAt(0).toUpperCase();
+        return '<div class="mural-item">' +
+          '<div class="avatar">' + esc(ini) + '</div>' +
+          '<div class="mural-txt">' +
+            '<div class="mural-song">' + esc(p.musica) + '</div>' +
+            '<div class="mural-who">' + esc(p.nome) + (p.cidade ? ' · ' + esc(p.cidade) : '') + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }catch(e){
+      box.innerHTML = '<div class="mural-empty">Não foi possível carregar o mural agora.</div>';
+    }
+  }
+
+  /* ====== ADMIN ====== */
+  var adminSection = $("admin"), gate = $("gate"), adminPanel = $("adminPanel");
+  var adminList = $("adminList"), pedidos = [], adminPw = "";
+
+  function isAdminRoute(){
+    return /(^|\/)admin\/?$/.test(location.pathname) ||
+           /[?&]admin(=1|=true)?(&|$)/.test(location.search) ||
+           location.hash.replace("#","").toLowerCase() === "admin";
+  }
+
+  function openAdmin(){
+    adminSection.style.display = "";
+    adminSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    adminPw = sessionStorage.getItem(STORE_PW) || "";
+    if(adminPw){ $("pwInput").value = adminPw; doLogin(true); }
+  }
+
+  async function doLogin(silent){
+    var pw = $("pwInput").value.trim();
+    if(!pw) return;
+    var r, d;
+    try{
+      r = await fetch(API + "?api=listar&pw=" + encodeURIComponent(pw) + "&t=" + Date.now(), { cache: "no-store" });
+      d = await r.json();
+    }catch(e){
+      toast("Erro de conexão.", "bad");
+      return;
+    }
+    if(!d || !d.success){
+      showErr("errPw", true);
+      sessionStorage.removeItem(STORE_PW);
+      adminPw = "";
+      if(!silent) $("pwInput").value = "";
+      return;
+    }
+    showErr("errPw", false);
+    adminPw = pw;
+    sessionStorage.setItem(STORE_PW, pw);
+    pedidos = d.pedidos || [];
+    gate.style.display = "none";
+    adminPanel.style.display = "";
+    renderAdmin();
+  }
+
+  function renderAdmin(){
+    var total = pedidos.length;
+    var novos = pedidos.filter(function(p){ return p.status !== "Atendido"; }).length;
+    $("stTotal").textContent = total;
+    $("stNovo").textContent = novos;
+    $("stDone").textContent = total - novos;
+
+    if(!total){
+      adminList.innerHTML = '<div class="admin-empty">Nenhum pedido ainda. Divulgue o link e comece a receber!</div>';
+      return;
+    }
+
+    adminList.innerHTML = pedidos.map(function(p){
+      var done = p.status === "Atendido";
+      var when = "";
+      if(p.created_date){
+        var dt = new Date(p.created_date);
+        when = dt.toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+      }
+      return '<div class="pedido' + (done ? " done" : "") + '">' +
+        '<div class="pedido-top">' +
+          '<div>' +
+            '<div class="pedido-name">' + esc(p.nome) + '</div>' +
+            '<div class="pedido-meta">' + (p.cidade ? esc(p.cidade) + ' · ' : '') + esc(when) + '</div>' +
+          '</div>' +
+          '<span class="badge ' + (done ? "b-done" : "b-new") + '">' + (done ? "Atendido" : "Novo") + '</span>' +
+        '</div>' +
+        '<div class="pedido-song">🎵 ' + esc(p.musica) + '</div>' +
+        (p.recado ? '<div class="pedido-recado">"' + esc(p.recado) + '"</div>' : '') +
+        '<div class="pedido-actions">' +
+          '<button class="mini ' + (done ? "" : "ok") + '" data-act="toggle" data-id="' + esc(p.id) + '">' +
+            (done ? "↩ Marcar como novo" : "✓ Atendido") +
+          '</button>' +
+          '<button class="mini del" data-act="del" data-id="' + esc(p.id) + '">Excluir</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  adminList.addEventListener("click", async function(ev){
+    var btn = ev.target.closest("button[data-act]");
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+    var item = pedidos.find(function(p){ return p.id === id; });
+    if(!item) return;
+
+    btn.disabled = true;
+    try{
+      if(act === "del"){
+        if(!confirm("Excluir o pedido de " + item.nome + "?")){ btn.disabled = false; return; }
+        var r1 = await fetch(API + "?api=excluir", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ id: id, pw: adminPw })
+        });
+        var d1 = await r1.json();
+        if(!d1.success) throw new Error();
+        pedidos = pedidos.filter(function(p){ return p.id !== id; });
+        toast("Pedido excluído.", "ok");
+      }else{
+        var novo = item.status === "Atendido" ? "Novo" : "Atendido";
+        var r2 = await fetch(API + "?api=status", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ id: id, status: novo, pw: adminPw })
+        });
+        var d2 = await r2.json();
+        if(!d2.success) throw new Error();
+        item.status = novo;
+        toast(novo === "Atendido" ? "Marcado como atendido." : "Voltou para a fila.", "ok");
+      }
+      renderAdmin();
+    }catch(e){
+      toast("Não foi possível atualizar. Tente de novo.", "bad");
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  $("loginBtn").addEventListener("click", function(){ doLogin(false); });
+  $("pwInput").addEventListener("keydown", function(e){ if(e.key === "Enter") doLogin(false); });
+  $("reloadBtn").addEventListener("click", async function(){
+    $("pwInput").value = adminPw;
+    await doLogin(true);
+    toast("Lista atualizada.", "ok");
+  });
+  $("logoutBtn").addEventListener("click", function(){
+    sessionStorage.removeItem(STORE_PW);
+    adminPw = ""; pedidos = [];
+    $("pwInput").value = "";
+    adminPanel.style.display = "none";
+    gate.style.display = "";
+  });
+
+  $("csvBtn").addEventListener("click", function(){
+    if(!pedidos.length){ toast("Nenhum pedido para exportar.", "bad"); return; }
+    function cell(v){
+      var s = String(v == null ? "" : v).replace(/"/g, '""');
+      return '"' + s + '"';
+    }
+    var rows = [["Nome","Cidade/Bairro","Musica","Recado","Status","Data"]];
+    pedidos.forEach(function(p){
+      var dt = p.created_date ? new Date(p.created_date).toLocaleString("pt-BR") : "";
+      rows.push([p.nome, p.cidade || "", p.musica, p.recado || "", p.status || "Novo", dt]);
+    });
+    var csv = "\uFEFF" + rows.map(function(r){ return r.map(cell).join(";"); }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "pedidos-lc-radio-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast("CSV exportado.", "ok");
+  });
+
+  $("adminLink").addEventListener("click", function(ev){
+    ev.preventDefault();
+    history.replaceState(null, "", "#admin");
+    openAdmin();
+  });
+
+  /* ====== STICKY BAR ====== */
+  var sticky = $("stickyBar");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420) sticky.classList.add("show");
+    else sticky.classList.remove("show");
+  }, { passive: true });
+
+  /* ====== INIT ====== */
+  $("year").textContent = new Date().getFullYear();
+  loadMural();
+  if(isAdminRoute()) openAdmin();
+})();
+</script>
+</body>
+</html>
