@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste player</title>
+<style>body{background:#0B0F19;color:#EAF0FA;font-family:system-ui;padding:24px}
+button{font-size:18px;padding:14px 22px;border-radius:12px;border:0;background:#00D2FF;color:#04121a;font-weight:800}
+pre{margin-top:18px;white-space:pre-wrap;font-size:13px;color:#9fb3c8}</style></head>
+<body>
+<h1>Teste do stream</h1>
+<button id="b">Tocar</button>
+<pre id="log">aguardando...</pre>
+<audio id="a" src="https://stream1.servidor-at1.cloud/lcradio" preload="none"></audio>
+<script>
+var log=document.getElementById("log"), a=document.getElementById("a");
+function p(m){ log.textContent += "\n" + m; }
+["loadstart","loadedmetadata","canplay","playing","pause","stalled","waiting","suspend","error","abort"].forEach(function(ev){
+  a.addEventListener(ev, function(){
+    p(ev+" | paused="+a.paused+" ready="+a.readyState+" net="+a.networkState+" t="+a.currentTime.toFixed(2)+" err="+(a.error?a.error.code:"-"));
+  });
+});
+document.getElementById("b").addEventListener("click", function(){
+  p("--- click ---");
+  var r = a.play();
+  if(r && r.then){ r.then(function(){ p("play() resolved"); }).catch(function(e){ p("play() REJECTED: "+e.name+" :: "+e.message); }); }
+  setTimeout(function(){ p("t+3s paused="+a.paused+" ready="+a.readyState+" t="+a.currentTime.toFixed(2)); }, 3000);
+});
+</script></body></html>
