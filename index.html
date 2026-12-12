@@ -103,6 +103,11 @@ img,svg{display:block}
 .eq i:nth-child(5){height:85%;animation-delay:.6s}
 .eq i:nth-child(6){height:40%;animation-delay:.75s}
 .eq i:nth-child(7){height:65%;animation-delay:.9s}
+.eq i{animation-play-state:paused}
+body.playing .eq i{animation-play-state:running}
+body.playing .live-badge{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.45);color:#FFE7B8}
+body.playing .live-badge .dot{background:var(--gold)}
+body.playing .live-badge .dot::after{border-color:var(--gold)}
 @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 
 .cta-group{display:flex;flex-direction:column;gap:11px;max-width:420px;margin:0 auto}
@@ -134,6 +139,8 @@ img,svg{display:block}
 .btn-gold:hover{filter:brightness(1.05)}
 .btn-sm{width:auto;padding:10px 16px;font-size:.82rem;border-radius:11px;font-weight:700}
 .hint{font-size:.75rem;color:var(--dim);margin-top:12px}
+.hint a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(0,210,255,.35)}
+.hint a:hover{color:#8FE9FF}
 
 /* ---------- SECTION ---------- */
 section{padding:52px 0}
@@ -311,6 +318,7 @@ body{padding-bottom:78px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.ok{border-color:rgba(34,197,94,.45)}
 .toast.bad{border-color:rgba(239,68,68,.45)}
+.toast.warn{border-color:rgba(245,158,11,.55)}
 
 /* ---------- DESKTOP ---------- */
 @media(min-width:720px){
@@ -351,7 +359,7 @@ body{padding-bottom:78px}
       <div class="brand-name">LC <span>RÁDIO</span></div>
     </div>
 
-    <div class="live-badge"><span class="dot"></span> No ar 24h — Programação eclética</div>
+    <div class="live-badge"><span class="dot"></span> <span id="liveText">No ar 24h — Programação eclética</span></div>
 
     <h1>LC Rádio — <em>a trilha sonora perfeita</em> do seu dia</h1>
     <p class="sub">Músicas selecionadas, sucessos de todos os estilos e participação ao vivo dos ouvintes.</p>
@@ -359,16 +367,16 @@ body{padding-bottom:78px}
     <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="cta-group">
-      <a class="btn btn-primary" id="playBtn" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
-        Ouvir agora ao vivo
-      </a>
+      <button class="btn btn-primary" type="button" id="playBtn" aria-pressed="false">
+        <span id="playIco" style="display:inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg></span>
+        <span id="playLabel">Ouvir agora ao vivo</span>
+      </button>
       <button class="btn btn-ghost" id="shareBtn" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
         Compartilhar rádio
       </button>
     </div>
-    <p class="hint">Grátis, sem cadastro e sem instalar nada.</p>
+    <p class="hint">Grátis, sem cadastro e sem instalar nada. <a href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">Abrir o player completo</a></p>
   </header>
 
   <!-- ================= DESTAQUES ================= -->
@@ -447,10 +455,10 @@ body{padding-bottom:78px}
         </div>
         <h3>Pedido recebido!</h3>
         <p>Fique ligado na LC Rádio — seu pedido já está com a produção.</p>
-        <a class="btn btn-primary" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">
+        <button class="btn btn-primary" type="button" id="successPlay">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
-          Abrir o player e ouvir
-        </a>
+          Ouvir ao vivo agora
+        </button>
         <button class="mini" type="button" id="againBtn" style="margin-top:14px">Enviar outro pedido</button>
       </div>
     </div>
@@ -521,9 +529,11 @@ body{padding-bottom:78px}
 
 <!-- sticky mobile CTA -->
 <div class="sticky" id="stickyBar">
-  <a class="btn btn-primary" href="https://radio.wexon.com.br/s/lcradio" target="_blank" rel="noopener">▶ Ouvir ao vivo</a>
+  <button class="btn btn-primary" type="button" id="stickyPlay">▶ Ouvir ao vivo</button>
   <a class="btn btn-ghost" href="#pedido">🎵 Pedir</a>
 </div>
+
+<audio id="stream" src="https://stream1.servidor-at1.cloud/lcradio" preload="none" playsinline></audio>
 
 <div class="toast" id="toast"></div>
 
@@ -835,6 +845,60 @@ body{padding-bottom:78px}
     if(window.scrollY > 420) sticky.classList.add("show");
     else sticky.classList.remove("show");
   }, { passive: true });
+
+  /* ====== PLAYER AO VIVO ====== */
+  var audio = $("stream");
+  var playBtn = $("playBtn"), playLabel = $("playLabel"), playIco = $("playIco");
+  var stickyPlay = $("stickyPlay"), successPlay = $("successPlay"), liveText = $("liveText");
+
+  var ICO_PLAY  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>';
+  var ICO_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6.6" y="5" width="4" height="14" rx="1.3"/><rect x="13.4" y="5" width="4" height="14" rx="1.3"/></svg>';
+
+  function openFullPlayer(){
+    var w = window.open(PLAYER, "_blank");
+    if(!w) location.href = PLAYER;
+  }
+
+  function paintPlayer(on){
+    document.body.classList.toggle("playing", on);
+    if(playIco) playIco.innerHTML = on ? ICO_PAUSE : ICO_PLAY;
+    if(playLabel) playLabel.textContent = on ? "Pausar" : "Ouvir agora ao vivo";
+    if(playBtn) playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    if(stickyPlay) stickyPlay.innerHTML = on ? "❚❚ Pausar" : "▶ Ouvir ao vivo";
+    if(liveText) liveText.textContent = on ? "Tocando agora — ao vivo" : "No ar 24h — Programação eclética";
+  }
+
+  function startStream(){
+    if(!audio){ openFullPlayer(); return; }
+    var p = audio.play();
+    if(p && p.catch){
+      p.catch(function(){
+        paintPlayer(false);
+        toast("Não deu para tocar aqui. Abrindo o player...", "warn");
+        openFullPlayer();
+      });
+    }
+  }
+
+  function toggleStream(){
+    if(!audio){ openFullPlayer(); return; }
+    if(audio.paused) startStream();
+    else audio.pause();
+  }
+
+  if(audio){
+    audio.addEventListener("playing", function(){ paintPlayer(true); });
+    audio.addEventListener("pause", function(){ paintPlayer(false); });
+    audio.addEventListener("error", function(){
+      paintPlayer(false);
+      toast("O stream não respondeu. Abrindo o player...", "warn");
+      openFullPlayer();
+    });
+  }
+
+  if(playBtn) playBtn.addEventListener("click", toggleStream);
+  if(stickyPlay) stickyPlay.addEventListener("click", toggleStream);
+  if(successPlay) successPlay.addEventListener("click", function(){ if(audio && audio.paused) startStream(); });
 
   /* ====== INIT ====== */
   $("year").textContent = new Date().getFullYear();
