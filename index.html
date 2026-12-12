@@ -478,7 +478,7 @@ body{padding-bottom:78px}
       <div class="lock">🔒</div>
       <h2>Acesso do locutor</h2>
       <p>Digite a senha da produção para ver os pedidos.</p>
-      <input id="pwInput" type="text" placeholder="Senha da produção" autocomplete="current-password">
+      <input id="pwInput" type="password" placeholder="Senha da produção" autocomplete="current-password">
       <div class="err" id="errPw">Senha incorreta. Tente novamente.</div>
       <button class="btn btn-primary" type="button" id="loginBtn" style="margin-top:14px">Entrar</button>
     </div>
@@ -840,7 +840,6 @@ body{padding-bottom:78px}
   $("year").textContent = new Date().getFullYear();
   loadMural();
   if(isAdminRoute()) openAdmin();
-  if(/[?&]autologin/.test(location.search)){ $("pwInput").value = "lcradio2026"; doLogin(true); }
 })();
 </script>
 </body>
