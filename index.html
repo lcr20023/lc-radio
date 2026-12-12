@@ -855,7 +855,8 @@ body{padding-bottom:78px}
   var ICO_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6.6" y="5" width="4" height="14" rx="1.3"/><rect x="13.4" y="5" width="4" height="14" rx="1.3"/></svg>';
 
   function openFullPlayer(){
-    var w = window.open(PLAYER, "_blank");
+    var w = null;
+    try { w = window.open(PLAYER, "_blank"); } catch(e){ w = null; }
     if(!w) location.href = PLAYER;
   }
 
@@ -870,12 +871,17 @@ body{padding-bottom:78px}
 
   function startStream(){
     if(!audio){ openFullPlayer(); return; }
+    if(playLabel) playLabel.textContent = "Conectando...";
     var p = audio.play();
     if(p && p.catch){
-      p.catch(function(){
+      p.catch(function(err){
         paintPlayer(false);
-        toast("Não deu para tocar aqui. Abrindo o player...", "warn");
-        openFullPlayer();
+        if(err && err.name === "NotAllowedError"){
+          toast("O navegador bloqueou o áudio. Abrindo o player...", "warn");
+        } else {
+          toast("Não deu para tocar aqui. Abrindo o player...", "warn");
+        }
+        setTimeout(openFullPlayer, 800);
       });
     }
   }
@@ -892,7 +898,7 @@ body{padding-bottom:78px}
     audio.addEventListener("error", function(){
       paintPlayer(false);
       toast("O stream não respondeu. Abrindo o player...", "warn");
-      openFullPlayer();
+      setTimeout(openFullPlayer, 800);
     });
   }
 
